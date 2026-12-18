@@ -57,13 +57,14 @@ apps = [
     icon: "home", url: "https://index.app.journeybooking.eu", web: false,
     roles: [ [ "viewer", "Uses the app" ], [ "admin", "Manages the app" ] ],
     extension: true, extension_ids: [ "cicimfifinjjjnagflnckioghehdpogc" ] }, # clients/index-extension/manifest.json "key"
-  # Home, formerly the Dashboard (SPECS.md §23, §24.1): permission-carrying roles, several per user, at home.app. No
+  # Home, formerly the Dashboard (SPECS.md §23, §24.1): permission-carrying roles, several per user, at home.app. Its
+  # MCP server is reached through the MCP Gateway only (MCP channel, scopes read < read_write; OpenHomeMcpChannel). No
   # roles here: the app page's standard roles (StarterRoles) or the import (auth:import_dashboard) create them, and the
   # app pushes its permission catalogue. Its client is home-web. A database that still has the app as "dashboard" is
   # renamed by the migration RenameDashboardAppToHome before these seeds run, so it is found here and not created twice.
   { slug: "home", name: "Home", description: "Customers, management figures, tasks and the team's daily tools.",
-    icon: "home", url: "https://home.app.journeybooking.eu", dev_port: 4013,
-    multiple_roles: true, role_claim: "home_roles", admin_permission: "admin:access:manage", token_scopes: %w[public all],
+    icon: "home", url: "https://home.app.journeybooking.eu", dev_port: 4013, mcp: true,
+    multiple_roles: true, role_claim: "home_roles", admin_permission: "admin:access:manage", token_scopes: %w[read read_write],
     roles: [], post_logout: [ "https://home.app.journeybooking.eu/" ] },
   # The Offers Validator (Bravo offers in Elastic / EO2); its MCP server is reached through the MCP Gateway.
   { slug: "offers-validator", name: "Offers Validator", description: "Whether every Bravo offer for sale is in Elastic and EO2.",

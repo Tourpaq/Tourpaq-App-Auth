@@ -213,6 +213,10 @@ Tick these off. The automated run on 17 Oct 2026 passed all of them (the report 
 - [ ] In admin.localhost → Users → a person: give **KPI / MCP editor** only (no web grant). They cannot sign in to
       KPI, but their gateway token lists `kpi_add_annotation`, and an annotation they add is recorded under their name.
 - [ ] Set **MCP Gateway / MCP no access** on them: within a minute the gateway refuses their token.
+- [ ] Home behind the gateway (`STACK_APPS="home mcp" bin/dev-stack up`; run 18 Dec 2026, JOUR-325): mwi has no Home
+      MCP role until one is granted (admin.localhost → Users → mwi, Home / MCP). Then the gateway token lists ten
+      read-only `home_…` tools and no `home_move_platform_idea`; a `tpa_home_` token sent to http://localhost:4013/mcp
+      is refused with a message naming the gateway.
 - [ ] Audit: `token.exchanged` per app in admin → Audit log; the gateway's own log of tool calls is its `tool_calls`
       table.
 

@@ -1674,8 +1674,9 @@ an app on the web. The gateway's own spec (its SPECS.md) covers its side.
 The Tokens page offers the gateway (while the person has MCP access to something) and the apps they have a **web**
 role in that are **not** reached through the gateway (`PersonalToken.offered_apps`): an app with the MCP channel no
 longer offers tokens of its own, since one gateway token covers its MCP tools. Existing per-app tokens are **not**
-revoked: they work until they expire (the apps keep accepting them), so nothing breaks on the day this ships. The IRM,
-Azure Cost and Home keep their own tokens until their MCP servers move behind the gateway. Service tokens and extension
+revoked: they work until they expire (the apps keep accepting them), so nothing breaks on the day this ships. The IRM
+and Azure Cost keep their own tokens until their MCP servers move behind the gateway. Home's moved on 18 Dec 2026
+(§25.6), and Home refuses its old `tpa_home_` tokens on MCP. Service tokens and extension
 tokens are not affected.
 
 ### 25.5 The token exchange (RFC 8693)
@@ -1710,6 +1711,10 @@ tokens are not affected.
 - An app behind the gateway accepts `tpe_<slug>_…` on its **MCP endpoint only** (not its REST API), introspects it like
   a personal token and applies its own rules to the answer's role and scope: the Logs Analyzer, the Offers Validator
   and KPI do (`AuthToken.authenticate(…, exchanged: true)`). They keep accepting existing `tpa_<slug>_` tokens.
+- **Home** (18 Dec 2026, JOUR-325): migration `OpenHomeMcpChannel` gives `home` the MCP channel and the token scopes
+  `read` < `read_write` (were `public` < `all`), so an exchanged token carries the gateway token's scope. Unlike the
+  apps above, **no grants were copied to MCP**: MCP access to Home is granted on its own, per role. Home's MCP endpoint
+  accepts only exchanged `tpe_home_` tokens; its old `tpa_home_` tokens are left to expire, not revoked.
 - Gem 0.3.2: `Tokens::Result#exchanged?`, and the fake provider issues exchanged tokens
   (`issue_token(sub:, token_type: "exchanged")`, `tpe_…`, 5 minutes). Synced to the Logs Analyzer, the Offers Validator,
   KPI and the gateway; the other apps keep 0.3.1 until they next sync (nothing they use changed).

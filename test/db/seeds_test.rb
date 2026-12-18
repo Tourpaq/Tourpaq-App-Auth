@@ -42,7 +42,7 @@ class SeedsTest < ActiveSupport::TestCase
 
     # Channels and the MCP Gateway (§25): the apps whose MCP servers sit behind the gateway, the gateway itself (MCP
     # only, access derived) with its client, and the data sources it reaches (MCP only, no client).
-    assert_equal %w[kpi logs offers-validator], App.where(web_channel: true, mcp_channel: true).order(:slug).pluck(:slug)
+    assert_equal %w[home kpi logs offers-validator], App.where(web_channel: true, mcp_channel: true).order(:slug).pluck(:slug)
     assert_equal %w[auth-config coolify-logs eo2-bravo gitbook mcp replica-bravo replica-staging replica-x],
                  App.where(web_channel: false).order(:slug).pluck(:slug)
     assert_equal %w[admin], App.find_by!(slug: "auth-config").role_keys
@@ -58,7 +58,7 @@ class SeedsTest < ActiveSupport::TestCase
     # its scopes and claims, client home-web. It stays at home.app (§24.1).
     dashboard = App.find_by!(slug: "home")
     assert_equal [ "Home", "https://home.app.journeybooking.eu", true, "home_roles", "home_permissions",
-                   "admin:access:manage", %w[public all] ],
+                   "admin:access:manage", %w[read read_write] ],
                  [ dashboard.name, dashboard.url, dashboard.multiple_roles?, dashboard.role_claim, dashboard.permissions_claim,
                    dashboard.admin_permission, dashboard.token_scopes ]
     assert_empty dashboard.roles

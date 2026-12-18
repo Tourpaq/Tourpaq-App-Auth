@@ -178,6 +178,7 @@ write_app_env() { # $1 = app, $2 = secret
         say "# The MCP servers behind the gateway, on the stack's ports (the auth app's SPECS.md §25)."
         say "LOGS_MCP_URL=http://host.docker.internal:$(app_port logs)/mcp"
         say "KPI_MCP_URL=http://host.docker.internal:$(app_port kpi)/mcp"
+        say "HOME_MCP_URL=http://host.docker.internal:$(app_port home)/mcp"
         say "TOKENS_URL=http://index.localhost:3050/tokens"
         say "ALLOWED_HOSTS=" ;;
     esac
